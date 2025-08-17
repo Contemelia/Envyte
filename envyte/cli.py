@@ -1,9 +1,9 @@
 from json import loads, dumps
 from pathlib import Path
 from sys import argv, executable, exit
-from subprocess import run as subprocessRun
+from subprocess import run as subprocess_run
 
-from .core import autoLoadEnvironmentVariables
+from .core import auto_load_environment_variables
 
 
 
@@ -13,7 +13,7 @@ HISTORY_PATH = Path.home() / ".envyte.json"
 
 
 
-def loadHistory():
+def load_history():
     
     if HISTORY_PATH.exists():
         try:
@@ -23,7 +23,7 @@ def loadHistory():
     return {}
 
 
-def saveHistory(history):
+def save_history(history):
     
     try:
         HISTORY_PATH.write_text(dumps(history, indent = 2))
@@ -31,18 +31,18 @@ def saveHistory(history):
         print(f"lazy-env: Warning - could not save history: {error}")
 
 
-def saveLastRun(file_path: Path):
+def save_last_run(file_path: Path):
     
-    history = loadHistory()
+    history = load_history()
     project_path = str(Path.cwd().resolve())
     history[project_path] = str(file_path.resolve())
-    saveHistory(history)
+    save_history(history)
 
 
 
-def getLastRun():
+def get_last_run():
     
-    history = loadHistory()
+    history = load_history()
     project_path = str(Path.cwd().resolve())
     saved_file = history.get(project_path)
     if saved_file:
@@ -60,13 +60,13 @@ def run():
         target = Path(argv[1])
         
         if target.exists() and target.suffix == '.py':
-            saveLastRun(target)
-            autoLoadEnvironmentVariables()
-            subprocessRun([executable, str(target)] + argv[2:])
+            save_last_run(target)
+            auto_load_environment_variables()
+            subprocess_run([executable, str(target)] + argv[2:])
         
         else:
-            autoLoadEnvironmentVariables()
-            subprocessRun(argv[1:])
+            auto_load_environment_variables()
+            subprocess_run(argv[1:])
         
         return
 
@@ -77,7 +77,7 @@ def run():
     if len(python_files) == 1:
         found_script = python_files[0]
     elif len(python_files) > 1:
-        found_script = getLastRun()
+        found_script = get_last_run()
         if not found_script:
             candidates = ["main.py", "app.py", "server.py"]
             found_script = next((Path(c) for c in candidates if Path(c).exists()), None)
@@ -89,6 +89,6 @@ def run():
         print("Usage: envyte [command] or envyte python your_script.py")
         exit(1)
 
-    saveLastRun(found_script)
-    autoLoadEnvironmentVariables()
-    subprocessRun([executable, str(found_script)])
+    save_last_run(found_script)
+    auto_load_environment_variables()
+    subprocess_run([executable, str(found_script)])

@@ -16,7 +16,7 @@ def get(key, default = None):
 
 
 
-def getBool(key, default = False):
+def get_bool(key, default = False):
     """
     Get environment variable as boolean.
 
@@ -31,7 +31,7 @@ def getBool(key, default = False):
 
 
 
-def getInt(key, default = 0):
+def get_int(key, default = 0):
     """
     Get environment variable as integer.
 
@@ -47,7 +47,7 @@ def getInt(key, default = 0):
 
 
 
-def getString(key, default = ""):
+def get_string(key, default = ""):
     """
     Get environment variable as string.
 
