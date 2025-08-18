@@ -106,14 +106,14 @@ This lets `envyte` (with no args) re-run the same entrypoint next time in the sa
 Importing `envyte` will automatically load environment variables from .env files in your current working directory.
 
 ```python
-from envyte import get, get_bool, get_int, get_string
+from envyte import get, getBool, getInt, getString
 
 # .env is already auto-loaded on import
 
 host = get("HOST", "127.0.0.1")
-port = get_int("PORT", 8000)
-debug = get_bool("DEBUG", False)
-secret = get_string("SECRET_KEY", "")
+port = getInt("PORT", 8000)
+debug = getBool("DEBUG", False)
+secret = getString("SECRET_KEY", "")
 
 print(host, port, debug, secret)
 ```
@@ -121,17 +121,17 @@ print(host, port, debug, secret)
 Available helpers:
 
 - `get(key, default=None) -> Any`
-- `get_bool(key, default=False) -> bool` (truthy strings: "1", "true", "yes", "y", "on")
-- `get_int(key, default=0) -> int` (safe fallback to default on parse errors)
-- `get_string(key, default="") -> str`
+- `getBool(key, default=False) -> bool` (truthy strings: "1", "true", "yes", "y", "on")
+- `getInt(key, default=0) -> int` (safe fallback to default on parse errors)
+- `getString(key, default="") -> str`
 
 If you need manual control, you can import and call the loader directly before reading values:
 
 ```python
-from envyte.core import auto_load_environment_variables
+from envyte.core import autoLoadEnvironmentVariables
 from envyte import get
 
-auto_load_environment_variables()
+autoLoadEnvironmentVariables()
 token = get("API_TOKEN")
 ```
 
