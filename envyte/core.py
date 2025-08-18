@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 
 
-def autoLoadEnvironmentVariables():
+def auto_load_environment_variables():
     """
     Automatically load environment variables from .env files in priority order.
     Priority: .env.local > .env.dev > .env.prod > .env
